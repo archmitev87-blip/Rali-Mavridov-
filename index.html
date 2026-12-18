@@ -28,7 +28,7 @@
         .logo-text { font-size: 1.1rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #1a1a1a; }
         .logo-text span { font-weight: 300; color: #777; text-transform: uppercase; letter-spacing: 2px; }
 
-        nav { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; }
+        nav { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; margin-left: auto; }
         nav a { text-decoration: none; color: #444; font-size: 0.85rem; letter-spacing: 1px; transition: color 0.3s; }
         nav a:hover { color: #000; }
 
@@ -59,6 +59,11 @@
             border-color: #d4af37;
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(212, 175, 55, 0.22);
+        }
+
+        /* Плавен скрол с отместване за фиксирания хедър */
+        #viewer-canvas, #balance, #offer, #contact {
+            scroll-margin-top: 96px;
         }
 
         /* Заглавна лента над 3D изгледа */
@@ -305,45 +310,10 @@
         }
 
         /* Секция Показатели */
-        .specs-section { padding: 70px 8%; background: #fff; border-top: 1px solid #eee; }
+        .specs-section { padding: 36px 8%; background: #fff; border-top: 1px solid #eee; }
         .section-title {
             font-size: 1.8rem; font-weight: 300; letter-spacing: 2px;
             text-transform: uppercase; margin-bottom: 14px; text-align: center;
-        }
-        .section-subtitle {
-            font-size: 0.9rem; font-weight: 300; color: #666;
-            text-align: center; margin-bottom: 42px;
-        }
-        .specs-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-        .spec-card {
-            background: #fcfcfc;
-            border: 1px solid #eee;
-            border-radius: 6px;
-            padding: 24px;
-        }
-        .spec-card .label {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #777;
-            margin-bottom: 8px;
-        }
-        .spec-card .value {
-            font-size: 1.45rem;
-            font-weight: 400;
-            color: #1a1a1a;
-            margin-bottom: 6px;
-        }
-        .spec-card .note {
-            font-size: 0.8rem;
-            font-weight: 300;
-            color: #666;
         }
 
         /* Нови секции: Работен баланс и Оферта */
@@ -464,6 +434,33 @@
             border-radius: 4px;
             margin-right: 6px;
         }
+
+        /* Галерия от 3 изображения между офертата и следваща стъпка */
+        .offer-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 26px;
+        }
+        .offer-gallery-card {
+            background: #fff;
+            border: 1px solid #e7e5e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .offer-gallery-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        }
+        .offer-gallery-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
         .next-step-banner {
             margin-top: 26px;
             background: #1a1a1a;
@@ -525,7 +522,7 @@
             header { padding: 12px 5%; flex-direction: column; gap: 10px; align-items: flex-start; }
             .logo-img { height: 38px; }
             .logo-text { font-size: 0.92rem; }
-            nav { gap: 14px; }
+            nav { gap: 14px; margin-left: 0; }
             nav a { font-size: 0.78rem; }
             .viewer-header { padding: 128px 5% 18px; }
             .viewer-header h1 { font-size: 1.45rem; }
@@ -533,6 +530,8 @@
             .viewer-section { padding: 0 5% 44px; }
             .canvas-shell { height: 420px; }
             .contact-container { padding: 28px 22px; }
+            .offer-gallery { grid-template-columns: 1fr; }
+            .offer-gallery-card img { height: 220px; }
         }
     </style>
 </head>
@@ -551,16 +550,15 @@
             <div class="logo-text">Архитектурно бюро <span>Митеви</span></div>
         </a>
         <nav>
-            <a href="index.html">Начало</a>
-            <a href="#viewer">3D Макет</a>
+            <a href="#top">Начало</a>
+            <a href="#viewer-canvas">3D обект</a>
             <a href="#balance">Баланс</a>
             <a href="#offer">Оферта</a>
-            <a href="#contact">Контакти</a>
             <a href="https://arch-mitevi.com" target="_blank" rel="noopener noreferrer" class="site-gold-btn">arch-mitevi.com</a>
         </nav>
     </header>
 
-    <section class="viewer-header" id="viewer">
+    <section class="viewer-header" id="top">
         <h1>УПИ ХІІІ-110,111 — 3D Обем по ПУП-РУП</h1>
         <p>кв. 354, 10-ти м.р., р-н Одесос, гр. Варна · ул. „Рали Мавридов“ № 29 / ул. „Проф. Фр. Ж. Кюри“ № 90</p>
     </section>
@@ -583,7 +581,7 @@
         </div>
     </section>
 
-    <section class="viewer-section">
+    <section class="viewer-section" id="viewer-canvas">
         <div class="canvas-shell" id="canvasShell">
             <canvas id="three-canvas"></canvas>
             <div class="viewport-badge">ПУП-РУП · Мащаб в метри · ±0.00 = 38.20 м</div>
@@ -632,7 +630,7 @@
     </section>
 
     <!-- Компактна информационна лента с основните показатели по ПУП -->
-    <section class="specs-section" id="specs" style="padding: 36px 8%;">
+    <section class="specs-section" id="specs">
         <div class="summary-bar">
             <span><strong>УПИ:</strong> 286 кв.м</span>
             <span style="color:#ccc;">|</span>
@@ -807,6 +805,19 @@
                 </div>
             </div>
 
+            <!-- 3 изображения едно до друго между офертата и следваща стъпка -->
+            <div class="offer-gallery" aria-label="Предварителни материали и визуализации">
+                <div class="offer-gallery-card">
+                    <img src="1.jpeg" alt="Архитектурен чертеж – разпределение" onerror="this.src='https://placehold.co/600x400/e9e6e0/444?text=1.jpeg';">
+                </div>
+                <div class="offer-gallery-card">
+                    <img src="2.jpeg" alt="Архитектурна фасада" onerror="this.src='https://placehold.co/600x400/e9e6e0/444?text=2.jpeg';">
+                </div>
+                <div class="offer-gallery-card">
+                    <img src="3.jpeg" alt="3D визуализация на сградата" onerror="this.src='https://placehold.co/600x400/e9e6e0/444?text=3.jpeg';">
+                </div>
+            </div>
+
             <div class="next-step-banner">
                 <h3>Следваща стъпка</h3>
                 <p>За стартиране на идейната фаза са необходими: потвърждение на заданието (предпочитани видове и брой жилища, функция на партера и др.), решение за начина на паркиране в сутерен (-1), актуална скица от СГКК-Варна и документ за собственост.</p>
@@ -845,20 +856,16 @@
 
     <script>
         (function () {
-            // =========================================================================
-            // 1. МАТЕМАТИКА ЗА РЕАЛНИЯ ПОЛИГОН ОТ sit.pdf И ОТДРЪПВАНИЯТА ОТ ПУП-РУП
-            //    В план: (x, y) в метри; в Three.js: X = x, Z = -y, Y = височина
-            // =========================================================================
-            const S_CURIE = 16.0563; // юг: ул. Проф. Фр. Ж. Кюри
-            const S_RALI  = 19.9459; // изток: ул. Рали Мавридов
-            const S_VI2   = 15.0170; // север: УПИ VI-2
-            const S_IX4   = 19.2915; // запад: УПИ IX-4 / ПИ 1503
+            const S_CURIE = 16.0563;
+            const S_RALI  = 19.9459;
+            const S_VI2   = 15.0170;
+            const S_IX4   = 19.2915;
             const ANGLE_BL_DEG = 95.9;
 
             const W_CURIE = 9.5;
             const W_RALI  = 8.0;
 
-            const CURIE_AG = 2.0; // 1.5 м + 0.5 м доп.
+            const CURIE_AG = 2.0;
             const RALI_AG  = 2.0;
             const KALKAN_W = 4.3;
 
@@ -883,7 +890,7 @@
                 const dx = pb.x - pa.x, dy = pb.y - pa.y;
                 const len = Math.hypot(dx, dy);
                 const u = { x: dx / len, y: dy / len };
-                const n = { x: -u.y, y: u.x }; // вътрешна нормала за CCW
+                const n = { x: -u.y, y: u.x };
                 return { pa, u, n, len };
             }
 
@@ -927,15 +934,12 @@
                 return [v0, v1, v2, v5Full];
             }
 
-            // Центрираме сцената около средата на имота
             const lotRaw = solveQuadCCW(S_CURIE, S_RALI, S_VI2, S_IX4, ANGLE_BL_DEG);
             const cx = lotRaw.reduce((s, p) => s + p.x, 0) / 4;
             const cy = lotRaw.reduce((s, p) => s + p.y, 0) / 4;
             const lotPts = lotRaw.map(p => ({ x: p.x - cx, y: p.y - cy }));
             const edges = [0, 1, 2, 3].map(i => edgeFrame(lotPts[i], lotPts[(i + 1) % 4]));
 
-            // Помощни функции за Three.js геометрия
-            // Забележка: в Three.js Shape.rotateX(-PI/2) превръща (x, y, z) -> (x, z, -y)
             function buildPrismGroup(pts2d, yBottom, yTop, colorHex, edgeColorHex, opts) {
                 const options = opts || {};
                 const group = new THREE.Group();
@@ -973,7 +977,6 @@
                 return group;
             }
 
-            // Помощна функция за 45° скосена четириъгълна покривна равнина (керемидено-червена с лека щриховка)
             function createRoofHatchTexture() {
                 const c = document.createElement('canvas');
                 c.width = 256;
@@ -1007,14 +1010,7 @@
                     p3.x, p3.y, -p3.z,
                     p4.x, p4.y, -p4.z
                 ]);
-                const uvs = new Float32Array([
-                    0, 0,
-                    1, 0,
-                    1, 1,
-                    0, 0,
-                    1, 1,
-                    0, 1
-                ]);
+                const uvs = new Float32Array([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1]);
                 const geom = new THREE.BufferGeometry();
                 geom.setAttribute('position', new THREE.BufferAttribute(verts, 3));
                 geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
@@ -1044,7 +1040,6 @@
                 return group;
             }
 
-            // Текстура за надписи на улиците върху асфалта
             function createStreetLabelMesh(text, widthM, depthM) {
                 const c = document.createElement('canvas');
                 c.width = 1024;
@@ -1055,12 +1050,9 @@
                 ctx.font = '700 108px Montserrat, Arial, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-
-                // Тъмен контур и сянка за отлична четимост като в Revit
                 ctx.lineWidth = 22;
                 ctx.strokeStyle = '#181818';
                 ctx.strokeText(text, c.width / 2, c.height / 2);
-
                 ctx.fillStyle = '#e8b948';
                 ctx.fillText(text, c.width / 2, c.height / 2);
 
@@ -1068,11 +1060,7 @@
                 tex.anisotropy = 4;
                 const geom = new THREE.PlaneGeometry(widthM, depthM);
                 geom.rotateX(-Math.PI / 2);
-                const mat = new THREE.MeshBasicMaterial({
-                    map: tex,
-                    transparent: true,
-                    depthWrite: false
-                });
+                const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
                 return new THREE.Mesh(geom, mat);
             }
 
@@ -1087,9 +1075,6 @@
                 return new THREE.LineLoop(geom, mat);
             }
 
-            // =========================================================================
-            // 2. СЦЕНА, КАМЕРА, РЕНДЕРЪР, ОСВЕТЛЕНИЕ
-            // =========================================================================
             const canvas = document.getElementById('three-canvas');
             const shell = document.getElementById('canvasShell');
 
@@ -1113,7 +1098,6 @@
             controls.maxDistance = 120;
             controls.update();
 
-            // Осветление
             const hemiLight = new THREE.HemisphereLight(0xf4f8fc, 0x7c8276, 0.72);
             scene.add(hemiLight);
 
@@ -1143,9 +1127,6 @@
             }
             updateSun(135);
 
-            // =========================================================================
-            // 3. ИЗГРАЖДАНЕ НА СЛОЕВЕТЕ НА 3D МАКЕТА
-            // =========================================================================
             const layers = {
                 site: new THREE.Group(),
                 bounds: new THREE.Group(),
@@ -1158,7 +1139,6 @@
             };
             Object.values(layers).forEach(g => scene.add(g));
 
-            // 3.1. Равнинна тревна топография на y = 0 (Revit Grass #4f7344)
             const grassGeom = new THREE.PlaneGeometry(140, 140);
             grassGeom.rotateX(-Math.PI / 2);
             const grassMat = new THREE.MeshStandardMaterial({ color: 0x4f7344, roughness: 0.96, metalness: 0.0 });
@@ -1166,7 +1146,6 @@
             grassMesh.receiveShadow = true;
             layers.site.add(grassMesh);
 
-            // 3.2. Асфалтово кръстовище (непрекъснат "+" полигон на y = 0.03, Asphalt #63666a)
             const [e0, e1, e2, e3] = edges;
             const lCurieIn  = offsetLine(e0, 0);
             const lCurieOut = offsetLine(e0, -W_CURIE);
@@ -1207,7 +1186,6 @@
             streetMesh.receiveShadow = true;
             layers.site.add(streetMesh);
 
-            // 3.2b. Пясъчно-бежова площадка вътре в УПИ XIII-110,111 (y = 0.04, #cbb08d)
             const upiShape = new THREE.Shape();
             lotPts.forEach((p, idx) => {
                 if (idx === 0) upiShape.moveTo(p.x, p.y);
@@ -1223,7 +1201,6 @@
             layers.site.add(upiMesh);
             layers.site.add(buildFlatLineLoop(lotPts, 0.05, 0x5c4a35, 0.9));
 
-            // Околни кадастрални имоти (подредени плътно по улиците и границите като в Floor Plan: Site)
             const addNeighborRect = (baseEdge, dOut1, dOut2, sAlong1, sAlong2) => {
                 const pA = shiftPt(shiftPt(baseEdge.pa, baseEdge.u, sAlong1), baseEdge.n, dOut1);
                 const pB = shiftPt(shiftPt(baseEdge.pa, baseEdge.u, sAlong2), baseEdge.n, dOut1);
@@ -1231,47 +1208,33 @@
                 const pD = shiftPt(shiftPt(baseEdge.pa, baseEdge.u, sAlong1), baseEdge.n, dOut2);
                 layers.site.add(buildFlatLineLoop([pA, pB, pC, pD], 0.05, 0x1f281d, 0.8));
             };
-            // Север (УПИ VI-2 / ПИ 109 и ПИ 108 зад него)
             addNeighborRect(e2, -9.5, 0, 0, e2.len);
             addNeighborRect(e2, -20.5, -9.5, 0, e2.len + 2);
-            // Запад (ПИ 107 до нашата граница, ПИ 106 отгоре и ПИ 104 на запад)
             addNeighborRect(e3, -12.5, 0, 0, e3.len + 2.5);
             addNeighborRect(e3, -12.5, 0, -14.5, 0);
             addNeighborRect(e3, -29.0, -12.5, -6.0, 14.0);
-            // Изток през ул. Рали Мавридов (ПИ 115, 114, 113 и съседните 117, 119, 123)
             addNeighborRect(e1, -W_RALI - 15.0, -W_RALI, 0, 8.5);
             addNeighborRect(e1, -W_RALI - 15.0, -W_RALI, 8.5, 17.5);
             addNeighborRect(e1, -W_RALI - 15.0, -W_RALI, 17.5, 31.0);
             addNeighborRect(e1, -W_RALI - 30.0, -W_RALI - 15.0, 0, 12.0);
             addNeighborRect(e1, -W_RALI - 30.0, -W_RALI - 15.0, 12.0, 26.0);
-            // Юг през ул. Ф. Ж. Кюри (ПИ 230, 232 на югозапад и ПИ 243 на югоизток)
             addNeighborRect(e0, -W_CURIE - 18.0, -W_CURIE, -10.0, 5.5);
             addNeighborRect(e0, -W_CURIE - 18.0, -W_CURIE, 5.5, e0.len);
             addNeighborRect(e0, -W_CURIE - 18.0, -W_CURIE, e0.len + W_RALI, e0.len + W_RALI + 22.0);
 
-            // 3.3b. 3D Надписи на улиците и 3D стрелка СЕВЕР
             const labelCurie = createStreetLabelMesh('ул. Ф. Ж. Кюри', 15.5, 3.9);
-            const curieMid = shiftPt(
-                shiftPt(e0.pa, e0.u, e0.len * 0.44),
-                e0.n,
-                -W_CURIE * 0.52
-            );
+            const curieMid = shiftPt(shiftPt(e0.pa, e0.u, e0.len * 0.44), e0.n, -W_CURIE * 0.52);
             labelCurie.position.set(curieMid.x, 0.09, -curieMid.y);
             labelCurie.rotation.y = Math.atan2(e0.u.y, e0.u.x);
             layers.labels.add(labelCurie);
 
             const labelRali = createStreetLabelMesh('ул. Рали Мавридов', 16.5, 4.1);
-            const raliMid = shiftPt(
-                shiftPt(e1.pa, e1.u, e1.len * 0.5),
-                e1.n,
-                -W_RALI * 0.52
-            );
+            const raliMid = shiftPt(shiftPt(e1.pa, e1.u, e1.len * 0.5), e1.n, -W_RALI * 0.52);
             labelRali.position.set(raliMid.x, 0.09, -raliMid.y);
             labelRali.rotation.y = Math.atan2(e1.u.y, e1.u.x);
             layers.labels.add(labelRali);
 
-            // 3D жълто-оранжева стрелка СЕВЕР в кръстовището (под реалния ъгъл от Site плана)
-            const NORTH_ANGLE_DEG = 15.0; // наклон надясно (по часовниковата стрелка) спрямо вертикалата в план
+            const NORTH_ANGLE_DEG = 15.0;
             const northGroup = new THREE.Group();
             const arrowShape = new THREE.Shape();
             arrowShape.moveTo(0, 2.8);
@@ -1292,7 +1255,6 @@
                 new THREE.EdgesGeometry(arrowGeom, 25),
                 new THREE.LineBasicMaterial({ color: 0x1a1a1a })
             ));
-            // Позиционирана в центъра на кръстовището на ул. Ф. Ж. Кюри и ул. Рали Мавридов
             const northPos = {
                 x: (cNW.x + cNE.x + cSE.x + cSW.x) / 4,
                 y: (cNW.y + cNE.y + cSE.y + cSW.y) / 4
@@ -1301,27 +1263,22 @@
             northGroup.rotation.y = -NORTH_ANGLE_DEG * (Math.PI / 180);
             layers.labels.add(northGroup);
 
-            // 3.4. Сутерен (-1): -3.00 до 0.00 м (полупрозрачен сив обем)
             layers.basement.add(buildPrismGroup(lotPts, -3.0, -0.02, 0x8d9299, 0x3b3e42, {
                 transparent: true,
                 opacity: 0.55,
                 edgeOpacity: 0.65
             }));
 
-            // 3.5. Етажи 1–3: 0.00 до 8.70 м (матово светлобежов #dfd1c2)
             const ptsF1_3 = makeFloorPts(edges, CURIE_AG, RALI_AG, 0.0, 3.0, 3.0, RALI_AG, KALKAN_W);
             layers.f1_3.add(buildPrismGroup(ptsF1_3, 0.0, 8.7, 0xdfd1c2, 0x1f1e1c));
 
-            // 3.6. Етаж 4: 8.70 до 11.70 м (вертикални бежови стени по запад/север + 1 скосена ивица по ул. Рали Мавридов)
             const ptsF4Base = makeFloorPts(edges, CURIE_AG, RALI_AG, 0.0, 4.0, 4.0, RALI_AG, KALKAN_W);
             const ptsF4Top  = makeFloorPts(edges, CURIE_AG, RALI_AG + 1.0, 0.0, 4.0, 4.0, RALI_AG, KALKAN_W);
             layers.f4.add(buildPrismGroup(ptsF4Base, 8.7, 10.7, 0xdfd1c2, 0x1f1e1c));
             layers.f4.add(buildPrismGroup(ptsF4Top, 10.7, 11.7, 0xdfd1c2, 0x1f1e1c));
 
-            // Помощна функция за 3D точка (x, y в план, z височина)
             const v3 = (p, yH) => ({ x: p.x, y: yH, z: p.y });
 
-            // Ивица 1 (долна): 45° керемидена равнина на Ет. 4 САМО по ул. Рали Мавридов (Z: 10.70 -> 11.70)
             layers.roofs.add(buildRoofQuad(
                 v3(ptsF4Base[1], 10.7),
                 v3(ptsF4Base[2], 10.7),
@@ -1330,13 +1287,11 @@
                 0xe6644c, 0x3a1810
             ));
 
-            // 3.7. Етаж 5 (подпокривен): 11.70 до 15.20 м (прибран ~2.3 м от ул. Рали Мавридов)
             const ptsF5Base = makeFloorPts(edges, CURIE_AG, RALI_AG + 2.3, 3.0, 5.0, 5.0, RALI_AG, KALKAN_W);
             const ptsF5Top  = makeFloorPts(edges, CURIE_AG + 2.0, RALI_AG + 4.3, 3.0, 5.0, 5.0, RALI_AG, KALKAN_W);
             layers.f5.add(buildPrismGroup(ptsF5Base, 11.7, 13.2, 0xdfd1c2, 0x1f1e1c));
             layers.f5.add(buildPrismGroup(ptsF5Top, 13.2, 15.2, 0xdfd1c2, 0x1f1e1c));
 
-            // Ивица 2 (горна, изток): 45° керемидена равнина на Ет. 5 по ул. Рали Мавридов (Z: 13.20 -> 15.20 м)
             layers.roofs.add(buildRoofQuad(
                 v3(ptsF5Base[1], 13.2),
                 v3(ptsF5Base[2], 13.2),
@@ -1344,7 +1299,6 @@
                 v3(ptsF5Top[1], 15.2),
                 0xe6644c, 0x3a1810
             ));
-            // Челна ивица (юг): ЕДНА 45° керемидена равнина на Ет. 5 по ул. Ф. Ж. Кюри (Z: 13.20 -> 15.20 м)
             layers.roofs.add(buildRoofQuad(
                 v3(ptsF5Base[0], 13.2),
                 v3(ptsF5Base[1], 13.2),
@@ -1353,9 +1307,6 @@
                 0xe6644c, 0x3a1810
             ));
 
-            // =========================================================================
-            // 4. АДАПТИВЕН РАЗМЕР И АНИМАЦИОНЕН ЦИКЪЛ
-            // =========================================================================
             function resize() {
                 const w = shell.clientWidth;
                 const h = shell.clientHeight;
@@ -1387,7 +1338,6 @@
                 };
             }
 
-            // UI бутони: Слоеве
             document.querySelectorAll('[data-layer]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const key = btn.getAttribute('data-layer');
@@ -1396,7 +1346,6 @@
                 });
             });
 
-            // UI бутони: Камери
             const camButtons = document.querySelectorAll('[data-cam]');
             camButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -1406,7 +1355,6 @@
                 });
             });
 
-            // Авто-въртене
             const btnAuto = document.getElementById('btnAutoRotate');
             btnAuto.addEventListener('click', () => {
                 autoRotate = !autoRotate;
@@ -1415,14 +1363,12 @@
                 controls.autoRotateSpeed = 1.2;
             });
 
-            // Нулиране
             document.getElementById('btnReset').addEventListener('click', () => {
                 camButtons.forEach(b => b.classList.remove('active'));
                 document.querySelector('[data-cam="overview"]').classList.add('active');
                 setCameraPreset('overview');
             });
 
-            // Плъзгач за слънце
             const sunSlider = document.getElementById('sunSlider');
             const sunVal = document.getElementById('sunVal');
             sunSlider.addEventListener('input', () => {
@@ -1442,7 +1388,6 @@
                 }
                 controls.update();
 
-                // Въртене на 2D компаса в реално време спрямо азимута на камерата и реалния Север
                 if (compassRing) {
                     const dx = camera.position.x - controls.target.x;
                     const dz = camera.position.z - controls.target.z;
@@ -1457,7 +1402,6 @@
                 resize();
                 animate();
 
-                // Гарантирано стартиране на интро видеото (за браузъри със строги autoplay правила)
                 const introVideo = document.getElementById('introVideo');
                 const btnPlayPause = document.getElementById('btnVideoPlayPause');
                 const btnMute = document.getElementById('btnVideoMute');
@@ -1505,7 +1449,6 @@
                     if (playPromise !== undefined) {
                         playPromise.then(updateVideoButtons).catch(() => {
                             updateVideoButtons();
-                            // При блокиране от браузъра, стартиране при първо докосване/клик
                             const resume = (e) => {
                                 if (e.target.closest('.video-controls')) return;
                                 introVideo.play().catch(() => {});
